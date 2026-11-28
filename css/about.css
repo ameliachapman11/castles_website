@@ -1,0 +1,13 @@
+:root {
+   --deep-blue: #173871;
+   --medium-blue: #3272C5;
+   --light-blue: #B5D5FF;
+   --sky-blue: #3294C5;
+   --text-color: white;
+}
+
+body {
+   background-image: linear-gradient(to bottom, var(--deep-blue), var(--sky-blue));
+   background-repeat: no-repeat;
+   height: auto;
+}

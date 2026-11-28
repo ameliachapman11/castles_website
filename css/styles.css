@@ -2,6 +2,7 @@
    --deep-blue: #173871;
    --medium-blue: #3272C5;
    --light-blue: #B5D5FF;
+   --hover-color: #ffaec6;
    --text-color: white;
 }
 
@@ -9,6 +10,7 @@ body {
    background-color: var(--deep-blue);
    font-family: 'Hedvig Letters Serif', serif;
    color: var(--text-color);
+   height: 100vh;
 
    /* Removes default border */
    margin: 0;
@@ -29,6 +31,10 @@ nav {
    margin-left: 24px;
    text-decoration: none;
    color: var(--text-color);
+}
+
+.nav-link:hover{
+   color: var(--hover-color);
 }
 
 .nav-link.home{
