@@ -7,19 +7,36 @@
 }
 
 body {
-   background-color: var(--deep-blue);
-   font-family: 'Hedvig Letters Serif', serif;
-   color: var(--text-color);
-   height: 100vh;
-
-   /* Removes default border */
    margin: 0;
    padding: 0;
+   box-sizing: border-box;
+   
+   background-color: var(--deep-blue);
+   font-family: 'Faculty Glyphic', sans-serif;
+   color: var(--text-color);
+
+   text-align: left;
+}
+
+h2 {
+   font-weight: normal;
+   font-size: 40px;
+}
+
+p {
+   font-size: 18px;
+}
+
+grid-container {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 40px;
 }
 
 nav {
    position: sticky;
    top: 0;
+   z-index: 10;
    display: flex;
    align-items: center;
    background-color: var(--medium-blue);
@@ -28,13 +45,20 @@ nav {
 
 .nav-link{
    font-size: 16px;
-   margin-left: 24px;
+   margin-left: 4vw;
    text-decoration: none;
    color: var(--text-color);
+
+   /* Adds underline effect on hover */
+   background-image: linear-gradient(currentColor, currentColor);
+   background-position: center bottom;
+   background-repeat: no-repeat;
+   background-size: 0 2px;
+   transition: background-size 0.25s ease;
 }
 
-.nav-link:hover{
-   color: var(--hover-color);
+.nav-link:hover {
+   background-size: 100% 2px;
 }
 
 .nav-link.home{
@@ -56,20 +80,18 @@ footer{
    gap: 10%;
    padding: 10px 0;
 
-   box-sizing: border-box;
    width: 100%;
    background-color: var(--deep-blue);
 }
 
 button{
    padding: 10px 20px; 
-   background-color: var(--medium-blue);
    
-   font-size: 28px;
-   font-family: 'Hedvig Letters Serif', serif;
+   background: none;
+   font-size: clamp(1.5rem, 2vw, 20rem);
+   font-family: 'Faculty Glyphic', sans-serif;
    color: var(--text-color);
    
-   border-radius: 15px;
-   border: 5px solid var(--light-blue);
+   border: 4px solid white
 
 }
