@@ -94,6 +94,7 @@ button{
    font-size: max(1.25rem, 2vw);
    font-family: 'Faculty Glyphic', sans-serif;
    color: var(--text-color);
+   cursor: pointer;
    
    border: 4px solid white
 }
