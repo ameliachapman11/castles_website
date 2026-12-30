@@ -8,15 +8,14 @@
 
 /* Hero section */
 #book-cover {
-   display: block;
-   margin: auto; /* Centers the image horizontally */
+   margin: auto;
    width: 80%;
    box-shadow: 0 0 18px 4px #0a234d;
 }
 
 .hero {
    display: grid;
-   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+   grid-template-columns: 3fr 2fr; /* text is 60%, image 40% */
    align-items: center;
    gap: 2rem;
    width: min(90%, 72rem);
@@ -25,39 +24,26 @@
 
 .hero h1 {
    margin: 0;
-   font-size: clamp(3.5rem, 7vw, 6.25rem);
+   font-size: max(3.5rem, 7vw);
    line-height: 1.00;
 }
 
 .hero h2 {
-   margin-block: 10px 50px;
+   margin-block: 10px max(1rem, 4vw);
    color: #A1EAFF;
-   font-size: clamp(1.5rem, 3vw, 2.5rem);
+   font-size: max(1.5rem, 3vw);
 }
 
-@media (max-width: 700px) {
-   .hero {
-      grid-template-columns: 1fr;
-      width: 90%;
-   }
-
-   #book-cover {
-      width: min(80%, 22rem);
-   }
-}
-
-/* Description section */
 #monet {
-   display: block;
+   /* Width/height set to just fill grid cell */
    width: 100%;
    height: 100%;
-   object-fit: cover;
+   object-fit: cover; /* crop image instead of distorting it */
 }
 
 .description {
    display: grid;
-   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-   width: 100%;
+   grid-template-columns: 2fr 3fr;
    background-color: var(--teal);
 }
 
@@ -67,12 +53,26 @@
 }
 
 .description-content {
-   padding: 30px 40px;
-   text-align: left;
+   margin: 30px 40px;
    line-height: 1.6;
 }
 
-@media (max-width: 900px) {
+/* Breakpoint for landscape tablet screens */
+@media (max-width: 1024px) {
+   .description {
+      grid-template-columns: 1fr 3fr;
+   }
+}
+
+/* Breakpoint for portrait tablet screens */
+@media (max-width: 768px) {
+   .description {
+      grid-template-columns: 1fr 4fr;
+   }
+}
+
+/* Breakpoint for portrait phone screens */
+@media (max-width: 360px) {
    #monet {
       display: none;
    }
@@ -81,19 +81,20 @@
    }
 }
 
-/* Reviews carousel */
+/* Reviews section */
 .reviews-section {
-   padding: 2rem 0 1.5rem;
+   padding: 3rem 0 2rem;
    background-color: #3272C5;
    text-align: center;
 }
 
 .reviews-section h2 {
    margin: 0 1rem 1.5rem;
-   font-size: clamp(1.75rem, 4vw, 2.5rem);
+   font-size: max(1.75rem, 4vw);
 }
 
 .reviews-carousel {
+   /* Keep the frame's shape and give the review some breathing room. */
    position: relative;
    display: flex;
    flex-direction: column;
@@ -109,8 +110,10 @@
 
 .review-slides {
    width: 100%;
+   /* Nudge the quote group up so it looks centered in the frame. */
+   transform: translateY(-1.125rem);
    text-align: left;
-   font-size: clamp(1rem, 1.5vw, 1.125rem);
+   font-size: max(1rem, 1.5vw);
    line-height: 1.55;
 }
 
@@ -119,9 +122,14 @@
 }
 
 .review-slides blockquote {
-   margin: 0;
+   margin: 0 40px;
 }
 
+.review-slides blockquote > p:first-child {
+   margin-top: 0;
+}
+
+/* Let short reviews breathe; size down longer ones to fit. */
 .review-slides .review-short {
    font-size: 1.25rem;
 }
@@ -140,16 +148,15 @@
 }
 
 .review-controls {
-   display: none;
-   align-items: center;
+   /* Place arrows midway along the frame's sides. */
    justify-content: space-between;
    position: absolute;
-   inset: 50% 1.5rem auto;
+   inset: 50% 2rem auto;
    transform: translateY(-50%);
-   pointer-events: none;
 }
 
 .reviews-carousel.is-enhanced .review-controls {
+   /* Show arrows once the carousel script is active. */
    display: flex;
 }
 
@@ -173,36 +180,30 @@
    margin: 0.75rem auto 0;
 }
 
-.review-invitation {
-   width: min(90%, 68rem);
-   margin: 1.5rem auto;
-   text-align: center;
-}
 
-@media (max-width: 900px) {
-   .reviews-carousel {
-      width: 95%;
-      aspect-ratio: auto;
-      padding: 1.5rem 2rem 1rem;
-      background: none;
-   }
-
-   .review-controls {
-      position: static;
-      justify-content: center;
-      gap: 2rem;
-      margin-top: 1rem;
-      transform: none;
-   }
-}
-
-@media (max-width: 700px) {
+/* Breakpoint for portrait tablet screens */
+@media (max-width: 768px) {
    .reviews-section {
       padding-top: 1.5rem;
    }
 
    .reviews-carousel {
       width: 100%;
+      aspect-ratio: auto;
       padding: 1.5rem 1.5rem 1rem;
+      background: none;
+   }
+
+   .review-slides {
+      transform: none;
+   }
+
+   .review-controls {
+      /* Switch arrows from beside quote to below */
+      position: static;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      transform: none;
    }
 }

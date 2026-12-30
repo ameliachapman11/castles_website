@@ -1,21 +1,14 @@
 document.querySelectorAll('.reviews-carousel').forEach((carousel) => {
   const slides = Array.from(carousel.querySelectorAll('blockquote'));
-  const previousButton = carousel.querySelector('.review-previous');
-  const nextButton = carousel.querySelector('.review-next');
-
-  if (slides.length === 0) {
-    return;
-  }
-
-  if (!previousButton || !nextButton) {
-    throw new Error('Review carousel controls are missing.');
-  }
+  const previousButton = carousel.querySelector('.previous');
+  const nextButton = carousel.querySelector('.next');
 
   let activeIndex = 0;
 
+  // Show slide function
   const showSlide = (index) => {
-    activeIndex = (index + slides.length) % slides.length;
     slides.forEach((slide, slideIndex) => {
+      activeIndex = index % slides.length;
       slide.hidden = slideIndex !== activeIndex;
     });
   };
