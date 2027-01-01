@@ -8,7 +8,7 @@ document.querySelectorAll('.reviews-carousel').forEach((carousel) => {
   // Show slide function
   const showSlide = (index) => {
     slides.forEach((slide, slideIndex) => {
-      activeIndex = index % slides.length;
+      activeIndex = ((index % slides.length) + slides.length) % slides.length; //works as modulo
       slide.hidden = slideIndex !== activeIndex;
     });
   };
